@@ -1,0 +1,317 @@
+PROYECTO: SpiderTrix
+STACK: React + Tailwind CSS + Framer Motion
+IDIOMA: 100% Español
+TIPO: Plataforma ecommerce premium de productos personalizados
+
+---
+
+Inspiración visual: tecnología alienígena avanzada estilo Ben 10 / Omnitrix.
+NO es cyberpunk genérico. NO es tienda de hardware gaming.
+
+Paleta obligatoria:
+  — Verde neón primario: #39FF14 (Omnitrix green)
+  — Negro profundo: #050505
+  — Verde oscuro acento: #1a4a00
+  — Blanco frío para texto: #e8ffe0
+
+Tipografías:
+  — Títulos: fuente Orbitron (Google Fonts) — tecnología alienígena
+  — Código/datos: Share Tech Mono
+  — Cuerpo: Exo 2 — futurista pero legible
+
+Estética general: como si el Omnitrix de Ben 10 fuera un sistema operativo premium. Hexágonos energizados, circuitos alienígenas, núcleos de energía pulsantes. Premium, no infantil.
+
+---
+
+El fondo es parte del diseño, NO un decorado secundario.
+
+Implementar con CSS/Canvas/Three.js:
+  1. SVG animado: red hexagonal tipo Omnitrix con líneas de energía
+  2. Partículas flotantes verdes con velocidad lenta (requestAnimationFrame)
+  3. Núcleo central pulsante — círculo con glow animado
+  4. Líneas de circuito que corren energía (stroke-dashoffset animation)
+  5. Efecto parallax suave en scroll con useScroll de Framer Motion
+  6. Capas de profundidad: fondo / medio / frente con diferentes opacidades
+  7. Nodos conectados tipo red neuronal / telaraña digital
+  
+PROHIBIDO: fondo negro sólido sin elementos. Toda área debe tener al menos textura de circuito o grid hexagonal a baja opacidad (0.04–0.08).
+
+---
+
+Crear un símbolo SVG único para SpiderTrix:
+  — Araña geométrica construida con hexágonos y líneas de circuito
+  — 8 "patas" que son cables de datos / líneas de energía
+  — Núcleo central circular con glow verde pulsante
+  — Estilo: no realista, 100% geométrico y tecnológico
+  — Debe verse como un símbolo alienígena funcional
+  — Usar en: favicon, hero section, loading screen, navbar
+
+Versión animada del símbolo:
+  — Rotación lenta del núcleo exterior
+  — Pulso de energía que viaja por las patas
+  — Glow que varía entre 0.6 y 1.0 opacity en loop
+
+---
+
+HERO SECTION (altura mínima: 100vh):
+
+Título principal:
+  "Crea Productos Únicos"
+  — Fuente: Orbitron 900
+  — Tamaño: clamp(2.5rem, 6vw, 5rem)
+  — Color: #39FF14 con text-shadow glow
+  — Animación entrada: cada letra aparece con stagger de 0.05s
+
+Subtítulo:
+  "Personaliza remeras, tazas, mousepads, cuadros y mucho más con tus propias imágenes."
+  — Fuente: Exo 2 300
+  — Color: #e8ffe0 a 80% opacity
+
+Botón primario: "Comenzar a Personalizar"
+  — Background: #39FF14, texto negro, border-radius: 0
+  — Hover: glow verde + ligero scale(1.03)
+  — Animación: pulso de energía en el borde cada 3 segundos
+
+Botón secundario: "Explorar Catálogo"
+  — Estilo ghost: border 1px #39FF14, fondo transparente
+  — Hover: fill verde suave, translate-y(-2px)
+
+Centerpiece visual (derecha en desktop, abajo en mobile):
+  — El símbolo SpiderTrix grande (400px) con todos sus efectos
+  — Anillos concéntricos girando lentamente alrededor
+  — Partículas que orbitan el símbolo
+  — Líneas de energía que se conectan al fondo
+
+Scroll indicator:
+  — Texto: "DESPLAZAR" con flecha animada rebotando
+
+---
+
+CUSTOMIZER — La funcionalidad más importante del sitio.
+
+Layout: panel dividido 50/50
+  IZQUIERDA — Panel de controles:
+    — Upload de imagen con drag & drop
+    — Selector de producto (Remera / Taza / Mousepad / Buzo / Cuadro)
+    — Controles: mover, redimensionar, rotar (sliders con valores numéricos)
+    — Selector de color de producto base
+    — Botón: "Guardar diseño" / "Agregar al carrito"
+  
+  DERECHA — Preview en tiempo real:
+    — Silueta del producto seleccionado (SVG o PNG con transparencia)
+    — La imagen del usuario se superpone en la zona correcta del producto
+    — Actualización instantánea sin lag
+    — Zoom in/out del preview
+    — Vista frontal y trasera para remeras/buzos
+
+Interacciones:
+  — Drag & drop sobre el preview para reposicionar la imagen
+  — Pinch-to-zoom en mobile
+  — Undo/Redo (Ctrl+Z)
+  — Guardar en localStorage como borrador
+
+Estética del panel:
+  — Bordes con efecto de circuito alienígena
+  — Headers de sección en Orbitron
+  — Sliders personalizados en verde neón
+  — Indicadores de estado tipo HUD
+
+---
+
+CATÁLOGO:
+
+Grid responsivo: 4 columnas desktop / 2 tablet / 1 mobile
+Grid gap: 1.5rem
+
+Cards de producto:
+  — Fondo: rgba(57,255,20, 0.03)
+  — Borde: 0.5px solid rgba(57,255,20, 0.2)
+  — Hover: border-color sube a 0.6 + box-shadow verde suave
+  — Imagen del producto con zoom en hover (scale 1.05, overflow hidden)
+  — Badge de categoría en Orbitron uppercase
+  — Precio en verde neón
+  — Botón "Personalizar" aparece deslizando desde abajo en hover
+
+Filtros (barra lateral en desktop, drawer en mobile):
+  — Por categoría: Remeras / Tazas / Mousepads / Buzos / Cuadros / Stickers / Llaveros / Posters / Marcos
+  — Por precio: slider de rango
+  — Ordenar: Más vendidos / Novedades / Precio (asc/desc)
+  — Buscador con sugerencias en tiempo real
+
+Paginación:
+  — Estilo: botones cuadrados con borde verde
+  — Carga más (infinite scroll opcional)
+
+---
+
+LOGIN / REGISTRO:
+
+Layout: centrado, fondo con el hero animado detrás en blur
+Card de auth: max-width 400px, borde verde neón, padding 2rem
+
+Campos:
+  — Email y contraseña con íconos
+  — Inputs: borde inferior solo por defecto → borde completo verde en focus
+  — Validación en tiempo real con mensajes en español
+
+Botones:
+  — "Iniciar sesión" — botón primario verde
+  — "Registrarse" — tab alternativo
+  — "Continuar con Google" — botón ghost con logo Google
+  — "Olvidé mi contraseña" — link sutil
+
+Flujos:
+  1. Login con email/contraseña
+  2. Registro con verificación por email
+  3. Recuperación de contraseña (enviar código)
+  4. Verificación de código de 6 dígitos (inputs individuales, foco automático)
+
+Todos los mensajes de error y éxito en español.
+
+---
+
+PANEL DEL CLIENTE:
+
+Navegación lateral (sidebar, colapsable en mobile):
+  — Mis pedidos
+  — Diseños guardados
+  — Mi perfil
+  — Mis direcciones
+  — Facturas
+  — Configuración
+  — Cerrar sesión
+
+Mis pedidos:
+  — Tabla con: ID, fecha, productos, estado, total
+  — Estados con badges: Pendiente / En producción / En camino / Entregado / Cancelado
+  — Filtro por estado
+  — Ver detalle de cada pedido con timeline visual del proceso
+
+Diseños guardados:
+  — Grid de thumbnails de los diseños creados
+  — Botón "Editar" → abre el customizer con ese diseño
+  — Botón "Pedir de nuevo"
+  — Botón "Eliminar" con confirmación
+
+Mi perfil:
+  — Avatar con upload
+  — Campos editables: nombre, email, teléfono
+  — Cambiar contraseña
+
+Facturas:
+  — Lista descargable en PDF
+  — Filtro por rango de fechas
+
+---
+
+ADMIN PANEL — Dashboard SaaS profesional:
+
+Sidebar fijo con íconos + labels:
+  — 📊 Dashboard (inicio)
+  — 📦 Productos
+  — 🛒 Pedidos
+  — 👥 Usuarios
+  — 🎟 Cupones
+  — 🖼 Banners
+  — ⚙️ Configuración
+
+Dashboard principal:
+  — KPI cards: Ventas hoy / Pedidos pendientes / Usuarios totales / Ingresos del mes
+  — Gráfico de ventas (línea, últimos 30 días) — usar Recharts
+  — Gráfico de productos más vendidos (barras)
+  — Tabla de últimos 10 pedidos con estado
+
+Gestión de pedidos:
+  — Tabla con búsqueda y filtros
+  — Cambiar estado de pedido (dropdown inline)
+  — Ver detalle completo
+  — Exportar a CSV
+
+Gestión de productos:
+  — CRUD completo
+  — Upload de imágenes múltiples
+  — Control de stock
+  — Precio base y precio de personalización
+
+Cupones:
+  — Crear cupón: código, tipo (% o $), valor, fecha vencimiento, uso máximo
+  — Tabla de cupones activos/inactivos
+  
+Todos los textos, labels y mensajes en español.
+
+---
+
+Implementar en cada componente:
+
+PAGE TRANSITIONS:
+  — Entre páginas: fadeIn + slideUp (y: 20 → 0, opacity: 0 → 1)
+  — Duración: 0.4s, ease: [0.25, 0.46, 0.45, 0.94]
+
+HOVER STATES:
+  — Cards: glow verde en box-shadow + scale(1.01)
+  — Botones primarios: ripple effect + glow pulse
+  — Links nav: underline animado deslizante
+
+SCROLL ANIMATIONS (useInView):
+  — Secciones: staggered fade-in con delay de 0.1s por elemento
+  — Números/stats: count-up animation al entrar en viewport
+
+BACKGROUND LIFE:
+  — Partículas:  con 60 partículas, velocidad 0.3px/frame
+  — Líneas de energía: SVG stroke-dashoffset en loop de 4s
+  — Núcleo SpiderTrix: rotación de anillo exterior en 20s/vuelta
+  — Parallax en scroll: fondo se mueve al 30% de la velocidad del scroll
+
+MICRO-INTERACCIONES:
+  — Inputs: borde se ilumina verde al focus
+  — Botones: press animation (scale 0.97) + release
+  — Notificaciones toast: slide-in desde arriba
+  — Loading states: spinner con el símbolo SpiderTrix girando
+
+---
+
+FRONTEND:
+  — React 18 + TypeScript
+  — Tailwind CSS (configurar con colores SpiderTrix en tailwind.config)
+  — Framer Motion para todas las animaciones
+  — Zustand para estado global (carrito, usuario)
+  — React Query para fetching de datos
+  — React Hook Form + Zod para formularios
+  — Recharts para gráficos del admin
+
+CUSTOMIZER:
+  — Fabric.js o Konva.js para la edición de canvas interactivo
+
+BACKEND (mencionar pero no implementar en esta entrega):
+  — Next.js 14 App Router (si es full-stack)
+  — Supabase para auth + base de datos
+  — Cloudinary para almacenamiento de imágenes
+
+CONFIGURACIÓN TAILWIND:
+  Agregar en theme.extend:
+  colors: {
+    neon: '#39FF14',
+    'neon-dark': '#1a4a00',
+    'alien-black': '#050505',
+    'alien-text': '#e8ffe0',
+  }
+  fontFamily: {
+    orbitron: ['Orbitron', 'monospace'],
+    mono: ['Share Tech Mono', 'monospace'],
+    exo: ['Exo 2', 'sans-serif'],
+  }
+
+---
+
+✦ PROHIBIDO usar gradiente purple/violeta genérico
+✦ PROHIBIDO fondo negro sólido sin elementos visuales
+✦ PROHIBIDO fuentes Inter, Roboto, Arial
+✦ PROHIBIDO estética de tienda de gaming hardware
+✦ PROHIBIDO usar "neon" como decoración sin propósito
+
+✦ OBLIGATORIO: todos los textos en español
+✦ OBLIGATORIO: responsive perfecto (mobile-first)
+✦ OBLIGATORIO: el símbolo SpiderTrix aparece en toda la UI
+✦ OBLIGATORIO: animaciones suaves (no flashy ni epilépticas)
+✦ OBLIGATORIO: accesibilidad mínima (contrast ratio, focus states)
+✦ OBLIGATORIO: loading states en todas las operaciones async

@@ -1,10 +1,11 @@
-# [Project name]
+# SpiderTrix
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Plataforma ecommerce premium de productos personalizados con estética alienígena estilo Omnitrix. Los usuarios pueden personalizar remeras, tazas, mousepads, buzos, cuadros y más con sus propias imágenes.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/api-server run dev` — run the API server (port 8080)
+- `pnpm --filter @workspace/spidertrix run dev` — run the frontend (port 19992)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
@@ -14,6 +15,10 @@ _Replace the heading above with the project's name, and this line with one sente
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React 18 + Vite + Tailwind CSS + Framer Motion
+- State: Zustand (cart)
+- Canvas editor: Konva + react-konva
+- Charts: Recharts
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
@@ -22,23 +27,43 @@ _Replace the heading above with the project's name, and this line with one sente
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — OpenAPI spec (source of truth)
+- `lib/db/src/schema/` — Drizzle DB schema (products, orders, designs, cart, coupons)
+- `artifacts/api-server/src/routes/` — Express route handlers
+- `artifacts/spidertrix/src/` — React frontend
+- `artifacts/spidertrix/src/pages/` — All pages (home, catalog, customizer, cart, login, panel, admin)
+- `artifacts/spidertrix/src/lib/store.ts` — Zustand cart store
+- `artifacts/spidertrix/src/components/` — Shared components (Background, SpiderSymbol, Navbar)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Contract-first API: OpenAPI spec → codegen → typed hooks used by frontend
+- Background animation implemented as Canvas (particles) + SVG (circuit lines) — fully CSS/JS, no images
+- SpiderTrix SVG symbol is hand-crafted geometric, animated with Framer Motion
+- Cart state managed with Zustand (localStorage-backed)
+- Admin routes share the same API as the customer-facing frontend
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Landing page with animated circuit background and SpiderTrix symbol
+- Product catalog with category/price/sort filters
+- Interactive customizer with drag & drop image upload and canvas editing (Konva)
+- Shopping cart with coupon validation
+- Customer dashboard: orders, saved designs, profile
+- Admin dashboard: KPI stats, sales charts, product/order/coupon management
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- Todo en español
+- Paleta: verde neón #39FF14, negro #050505, verde oscuro #1a4a00, blanco frío #e8ffe0
+- Fuentes: Orbitron (títulos), Share Tech Mono (código/precios), Exo 2 (cuerpo)
+- Fondo animado con líneas de circuito (no fondo sólido)
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- `react-konva` has a peer dep warning on react@^19.2.0 but works fine with 19.1.0
+- Background canvas runs at 60fps — avoid re-rendering parent components too often
+- Always run codegen after OpenAPI spec changes before modifying routes
 
 ## Pointers
 
